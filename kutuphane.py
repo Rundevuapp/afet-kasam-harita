@@ -49,6 +49,7 @@ def kokler(s):
     return [k[:KOK] for k in sade(s).split() if len(k) > 1]
 
 
+ARSIV = re.compile(r"\s*\d{1,2}\s*[^\W\d]+\s*\d{4}\s*tarihinde\s*(\x01[^\x02]*\x02)?Wayback Machine\x03? sitesinde arşivlendi\.?")
 DENETIM = re.compile(r"[\x00-\x08\x0b-\x1f]")
 BICIM = re.compile(r"\x01[^\x02]*\x02|[\x03-\x07]")
 
@@ -184,7 +185,7 @@ ATLA_ETIKET = {"script", "style", "img", "figure", "audio", "video", "noscript",
 ATLA_SINIF = {"mw-editsection", "navbox", "vertical-navbox", "metadata", "ambox", "tmbox", "ombox", "reference", "references", "reflist",
               "mw-references-wrap", "refbegin", "noprint", "toc", "gallery", "sistersitebox", "stub", "catlinks", "mw-cite-backlink",
               "navbar", "hatnote", "thumb", "portal", "authority-control", "mw-indicators", "printfooter", "error", "geo-nondefault",
-              "ws-noexport", "pagenum", "mw-kartographer-maplink", "sidebar", "zim-footer"}
+              "ws-noexport", "pagenum", "mw-kartographer-maplink", "sidebar", "side-box", "zim-footer"}
 ATLA_BOLUM = {"kaynakça", "kaynaklar", "dış bağlantılar", "notlar", "dipnotlar", "ayrıca bakınız", "galeri", "bibliyografya", "konuyla ilgili yayınlar"}
 BLOKLAR = {"p", "div", "section", "article", "ul", "ol", "dl", "table", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "center",
            "details", "summary", "main", "header", "footer", "body", "hr", "aside", "tbody", "figure"}
@@ -230,6 +231,7 @@ class Cevirici:
     def ekle(self, tur, metin):
         metin = re.sub(r"[\ufeff\u200b]+", "", metin)
         metin = re.sub(r"[ \t\n\u00a0]+", " ", metin).strip()
+        metin = ARSIV.sub("", metin)
         metin = re.sub(r"( /)+$", "", metin)
         # biçim işaretlerinden başka bir şey yoksa
         if not duz(metin).strip():
