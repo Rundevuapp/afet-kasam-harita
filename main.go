@@ -1,6 +1,8 @@
 // haritauret: Türkiye PMTiles dosyasını sadeleştirir ve il il böler.
 // kullanım: haritauret -in tr14.pmtiles -iller iller.geojson -out cikti
 //
+//	haritauret -ulke de -in de14.pmtiles -iller almanya.geojson -out cikti
+//
 //	temel_turkiye.pmtiles (z0–10, bütün Türkiye) + il_XX.pmtiles (z11–14, il sınırı + tampon) + harita_katalog.json
 package main
 
@@ -243,10 +245,13 @@ type karo struct {
 
 type nokta [2]float64
 type il struct {
-	Kod   string
-	Ad    string
-	halka [][]nokta
-	kutu  [4]float64 // batı güney doğu kuzey (tamponsuz)
+	Kod string
+	Ad  string
+	// Yalnızca Almanya bölgelerinde
+	eyalet, tanim string
+	sehir         map[string]bool
+	halka         [][]nokta
+	kutu          [4]float64 // batı güney doğu kuzey (tamponsuz)
 }
 
 func kontrol(e error) {
@@ -326,6 +331,9 @@ func illeriOku(yol string) []*il {
 			Properties struct {
 				Iso string `json:"iso_3166_2"`
 				Ad  string `json:"name_tr"`
+				// Almanya dosyası
+				Kod, Eyalet, Tanim string
+				BolgeAdi           string `json:"ad"`
 			}
 			Geometry struct {
 				Type        string
@@ -347,6 +355,10 @@ func illeriOku(yol string) []*il {
 		// Uygulamadaki il adlarıyla (TurkeyProvince) aynı yazım
 		ad := strings.NewReplacer("Hakkâri", "Hakkari", "Elâzığ", "Elazığ").Replace(f.Properties.Ad)
 		i := &il{Kod: strings.TrimPrefix(f.Properties.Iso, "TR-"), Ad: ad, kutu: [4]float64{999, 999, -999, -999}}
+		if f.Properties.Kod != "" {
+			i.Kod, i.Ad = f.Properties.Kod, f.Properties.BolgeAdi
+			i.eyalet, i.tanim, i.sehir = f.Properties.Eyalet, f.Properties.Tanim, map[string]bool{}
+		}
 		for _, p := range cok {
 			for _, h := range p {
 				i.halka = append(i.halka, h)
@@ -438,12 +450,155 @@ func yaz(yol, ad string, ks []*karo, kaynakMeta map[string]interface{}) (int64, 
 	return boy, hex.EncodeToString(oz.Sum(nil))
 }
 
+type ulkeAyari struct {
+	ad, onEk, temelDosya, katalog string
+	sayi                          int
+	// z0–3 karoları Türkiye genel haritasında zaten var; Almanya'nınki z4'ten başlar.
+	temelMinZ uint8
+	sehirler  bool
+}
+
+var ulkeler = map[string]ulkeAyari{
+	"tr": {ad: "Türkiye", onEk: "il_", temelDosya: "temel_turkiye.pmtiles", katalog: "harita_katalog.json", sayi: 81},
+	"de": {ad: "Almanya", onEk: "de_", temelDosya: "temel_almanya.pmtiles", katalog: "harita_katalog_de.json", sayi: 38, temelMinZ: 4, sehirler: true},
+}
+
+// Aramada kullanılan şehir ve kasaba adları bu yakınlaştırmadaki karolardan okunur.
+const sehirZ = 12
+
+type yer struct {
+	nokta nokta
+	adlar []string
+}
+
+func (i *il) iceriyor(n nokta) bool {
+	ic := false
+	for _, h := range i.halka {
+		if icinde(h, n[0], n[1]) {
+			ic = !ic
+		}
+	}
+	return ic
+}
+
+func hepsi(illeri []*il) [4]float64 {
+	k := [4]float64{999, 999, -999, -999}
+	for _, i := range illeri {
+		k = [4]float64{math.Min(k[0], i.kutu[0]), math.Min(k[1], i.kutu[1]), math.Max(k[2], i.kutu[2]), math.Max(k[3], i.kutu[3])}
+	}
+	for j := range k {
+		k[j] = math.Round(k[j]*1e4) / 1e4
+	}
+	return k
+}
+
+func sehirleriBul(z uint8, x, y uint32, gz []byte) []yer {
+	r, err := gzip.NewReader(bytes.NewReader(gz))
+	kontrol(err)
+	ham, err := io.ReadAll(r)
+	kontrol(err)
+	var sonuc []yer
+	alanlar(ham, func(n protowire.Number, katman []byte, _ uint64) {
+		if n != 3 {
+			return
+		}
+		ad, boyut := "", 4096.0
+		var ozellikler, deger [][]byte
+		var anahtar []string
+		alanlar(katman, func(n protowire.Number, v []byte, s uint64) {
+			switch n {
+			case 1:
+				ad = string(v)
+			case 2:
+				ozellikler = append(ozellikler, v)
+			case 3:
+				anahtar = append(anahtar, string(v))
+			case 4:
+				deger = append(deger, v)
+			case 5:
+				boyut = float64(s)
+			}
+		})
+		if ad != "places" {
+			return
+		}
+		for _, o := range ozellikler {
+			oz := map[string]string{}
+			var geo []uint64
+			alanlar(o, func(n protowire.Number, v []byte, _ uint64) {
+				if n != 2 && n != 4 {
+					return
+				}
+				var sayilar []uint64
+				for len(v) > 0 {
+					s, l := protowire.ConsumeVarint(v)
+					sayilar = append(sayilar, s)
+					v = v[l:]
+				}
+				if n == 4 {
+					geo = sayilar
+					return
+				}
+				for i := 0; i+1 < len(sayilar); i += 2 {
+					if d, ok := strDeger(deger[sayilar[i+1]]); ok {
+						oz[anahtar[sayilar[i]]] = d
+					}
+				}
+			})
+			if oz["kind"] != "locality" || (oz["kind_detail"] != "city" && oz["kind_detail"] != "town") || len(geo) < 3 {
+				continue
+			}
+			px := float64(protowire.DecodeZigZag(geo[1])) / boyut
+			py := float64(protowire.DecodeZigZag(geo[2])) / boyut
+			olcek := math.Exp2(float64(z))
+			s := yer{nokta: nokta{(float64(x)+px)/olcek*360 - 180,
+				math.Atan(math.Sinh(math.Pi*(1-2*(float64(y)+py)/olcek))) * 180 / math.Pi}}
+			for _, a := range []string{"name", "name:tr"} {
+				if latin(oz[a]) {
+					s.adlar = append(s.adlar, oz[a])
+				}
+			}
+			sonuc = append(sonuc, s)
+		}
+	})
+	return sonuc
+}
+
+// Bir protobuf mesajının alanlarını sırayla verir.
+func alanlar(b []byte, f func(n protowire.Number, v []byte, sayi uint64)) {
+	for len(b) > 0 {
+		n, t, l := protowire.ConsumeTag(b)
+		if l < 0 {
+			panic("bozuk alan")
+		}
+		b = b[l:]
+		m := protowire.ConsumeFieldValue(n, t, b)
+		if m < 0 {
+			panic("bozuk alan")
+		}
+		switch t {
+		case protowire.BytesType:
+			v, _ := protowire.ConsumeBytes(b)
+			f(n, v, 0)
+		case protowire.VarintType:
+			s, _ := protowire.ConsumeVarint(b)
+			f(n, nil, s)
+		}
+		b = b[m:]
+	}
+}
+
 func main() {
 	giris := flag.String("in", "tr14.pmtiles", "")
 	ilYolu := flag.String("iller", "iller.geojson", "")
 	cikti := flag.String("out", "cikti", "")
 	surum := flag.String("surum", "1", "")
+	ulkeKodu := flag.String("ulke", "tr", "tr veya de")
 	flag.Parse()
+	ulke, var_ := ulkeler[*ulkeKodu]
+	if !var_ {
+		panic("bilinmeyen ülke: " + *ulkeKodu)
+	}
 	kontrol(os.MkdirAll(*cikti, 0o755))
 	f, err := os.Open(*giris)
 	kontrol(err)
@@ -460,8 +615,8 @@ func main() {
 	kontrol(err)
 	kontrol(json.NewDecoder(mr).Decode(&meta))
 	illeri := illeriOku(*ilYolu)
-	if len(illeri) != 81 {
-		panic(fmt.Sprint("81 il bekleniyordu: ", len(illeri)))
+	if len(illeri) != ulke.sayi {
+		panic(fmt.Sprint(ulke.sayi, " bölge bekleniyordu: ", len(illeri)))
 	}
 
 	isler := make(chan pmtiles.EntryV3, 1000)
@@ -477,6 +632,9 @@ func main() {
 				var suz []byte
 				for id := e.TileID; id < e.TileID+uint64(e.RunLength); id++ {
 					z, x, y := pmtiles.IDToZxy(id)
+					if z < ulke.temelMinZ {
+						continue
+					}
 					k := &karo{id: id, z: z, x: x, y: y}
 					var hedef []string
 					if z >= ilMinZ {
@@ -506,7 +664,20 @@ func main() {
 						suz = karoSuz(z, oku(h.TileDataOffset+e.Offset, uint64(e.Length)))
 					}
 					k.veri = suz
+					var yerler []yer
+					if z == sehirZ && ulke.sehirler {
+						yerler = sehirleriBul(z, x, y, oku(h.TileDataOffset+e.Offset, uint64(e.Length)))
+					}
 					kilit.Lock()
+					for _, s := range yerler {
+						for _, i := range illeri {
+							if i.iceriyor(s.nokta) {
+								for _, a := range s.adlar {
+									i.sehir[a] = true
+								}
+							}
+						}
+					}
 					if z <= temelZ {
 						temel = append(temel, k)
 					}
@@ -533,30 +704,42 @@ func main() {
 	bekle.Wait()
 
 	type kayit struct {
-		Kod    string     `json:"kod"`
-		Ad     string     `json:"ad"`
-		Dosya  string     `json:"dosya"`
-		Bayt   int64      `json:"bayt"`
-		Sha256 string     `json:"sha256"`
-		Kutu   [4]float64 `json:"kutu"`
+		Kod      string     `json:"kod"`
+		Ad       string     `json:"ad"`
+		Dosya    string     `json:"dosya"`
+		Bayt     int64      `json:"bayt"`
+		Sha256   string     `json:"sha256"`
+		Kutu     [4]float64 `json:"kutu"`
+		Eyalet   string     `json:"eyalet,omitempty"`
+		Tanim    string     `json:"tanim,omitempty"`
+		Sehirler []string   `json:"sehirler,omitempty"`
 	}
 	var kayitlar []kayit
-	b, s := yaz(filepath.Join(*cikti, "temel_turkiye.pmtiles"), "Afet Kasam – Türkiye genel", temel, meta)
+	b, s := yaz(filepath.Join(*cikti, ulke.temelDosya), "Afet Kasam – "+ulke.ad+" genel", temel, meta)
 	fmt.Println("temel", b/1e6, "MB", len(temel), "karo", s[:8])
 	var top int64
 	for _, i := range illeri {
-		dosya := "il_" + i.Kod + ".pmtiles"
+		dosya := ulke.onEk + i.Kod + ".pmtiles"
 		b, s := yaz(filepath.Join(*cikti, dosya), "Afet Kasam – "+i.Ad, ilKaro[i.Kod], meta)
 		var ku [4]float64
 		for j, v := range i.kutu {
 			ku[j] = math.Round(v*1e4) / 1e4
 		}
-		kayitlar = append(kayitlar, kayit{i.Kod, i.Ad, dosya, b, s, ku})
+		var sehirler []string
+		for a := range i.sehir {
+			sehirler = append(sehirler, a)
+		}
+		sort.Strings(sehirler)
+		kayitlar = append(kayitlar, kayit{i.Kod, i.Ad, dosya, b, s, ku, i.eyalet, i.tanim, sehirler})
 		top += b
 	}
-	j, _ := json.MarshalIndent(map[string]interface{}{
-		"surum": *surum, "veriTarihi": fmt.Sprint(meta["planetiler:osm:osmosisreplicationtime"])[:10], "iller": kayitlar}, "", " ")
-	kontrol(os.WriteFile(filepath.Join(*cikti, "harita_katalog.json"), j, 0o644))
+	katalog := map[string]interface{}{
+		"surum": *surum, "veriTarihi": fmt.Sprint(meta["planetiler:osm:osmosisreplicationtime"])[:10], "iller": kayitlar}
+	if *ulkeKodu != "tr" { // Türkiye geneli uygulamayla gelir; öbür ülkelerinki iner ve doğrulanır.
+		katalog["temel"] = kayit{Kod: *ulkeKodu, Ad: ulke.ad, Dosya: ulke.temelDosya, Bayt: b, Sha256: s, Kutu: hepsi(illeri)}
+	}
+	j, _ := json.MarshalIndent(katalog, "", " ")
+	kontrol(os.WriteFile(filepath.Join(*cikti, ulke.katalog), j, 0o644))
 	sort.Slice(kayitlar, func(a, b int) bool { return kayitlar[a].Bayt > kayitlar[b].Bayt })
 	for _, k := range kayitlar {
 		fmt.Printf("%s %.1f  ", k.Ad, float64(k.Bayt)/1e6)

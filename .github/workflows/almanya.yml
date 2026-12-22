@@ -1,0 +1,47 @@
+name: Almanya haritalarını üret ve yayımla
+
+on:
+  push:
+    branches: [main]
+    paths: [SURUM_DE]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: uret-de
+
+env:
+  KAYNAK: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          # Sıkıştırma çıktısı Go sürümüne bağlıdır; özetler değişmesin diye sabit.
+          go-version: "1.27.5"
+      - name: Almanya verisini indir
+        run: |
+          go install github.com/protomaps/go-pmtiles@v1.31.2
+          "$(go env GOPATH)/bin/go-pmtiles" extract "$KAYNAK" de14.pmtiles --bbox=5.7,47.1,15.2,55.2 --maxzoom=14 --download-threads=8
+      - name: Bölgelere ayır
+        run: |
+          go vet ./...
+          go run . -ulke de -in de14.pmtiles -iller almanya.geojson -out cikti -surum "$(cat SURUM_DE)"
+          test "$(ls cikti/de_*.pmtiles | wc -l)" = 38
+          "$(go env GOPATH)/bin/go-pmtiles" verify cikti/de_oberbayern.pmtiles
+          "$(go env GOPATH)/bin/go-pmtiles" verify cikti/temel_almanya.pmtiles
+      - name: Katalog depodakiyle aynı mı
+        run: |
+          # Uygulama dosyaları bu özetlerle doğrular. Fark varsa yayımlamadan dur.
+          diff harita_katalog_de.json cikti/harita_katalog_de.json
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s="v$(cat SURUM_DE)"
+          gh release create "$s" --latest=false --title "Almanya haritaları $(cat SURUM_DE)" --notes "Harita verisi © OpenStreetMap katkıcıları, ODbL 1.0. Bölge sınırları © GeoBasis-DE / BKG (2021), dl-de/by-2-0." cikti/*.pmtiles cikti/harita_katalog_de.json
