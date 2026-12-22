@@ -184,7 +184,7 @@ ATLA_ETIKET = {"script", "style", "img", "figure", "audio", "video", "noscript",
 ATLA_SINIF = {"mw-editsection", "navbox", "vertical-navbox", "metadata", "ambox", "tmbox", "ombox", "reference", "references", "reflist",
               "mw-references-wrap", "refbegin", "noprint", "toc", "gallery", "sistersitebox", "stub", "catlinks", "mw-cite-backlink",
               "navbar", "hatnote", "thumb", "portal", "authority-control", "mw-indicators", "printfooter", "error", "geo-nondefault",
-              "ws-noexport", "pagenum", "mw-kartographer-maplink", "sidebar"}
+              "ws-noexport", "pagenum", "mw-kartographer-maplink", "sidebar", "zim-footer"}
 ATLA_BOLUM = {"kaynakça", "kaynaklar", "dış bağlantılar", "notlar", "dipnotlar", "ayrıca bakınız", "galeri", "bibliyografya", "konuyla ilgili yayınlar"}
 BLOKLAR = {"p", "div", "section", "article", "ul", "ol", "dl", "table", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "center",
            "details", "summary", "main", "header", "footer", "body", "hr", "aside", "tbody", "figure"}
