@@ -497,8 +497,14 @@ def yerler_kur(kutu, alan, seg_bilgi, surum, turkiye, harita_dosyasi):
     dv = overture.oku(surum, "divisions", "division", kutu,
                       ["id", "geometry", "names", "subtype", "class", "population", "hierarchies"])
     da = overture.oku(surum, "divisions", "division_area", kutu, ["division_id", "geometry", "names", "subtype", "class", "is_land"])
-    da = da.filter(pc.and_(pc.is_in(da["subtype"], pa.array(["county", "localadmin", "locality", "neighborhood", "macrohood"])),
-                           pc.fill_null(da["is_land"], True)))
+    tutulan = pc.is_in(da["subtype"], pa.array(["county", "localadmin", "locality", "neighborhood", "macrohood"]))
+    if not turkiye:  # Berlin ve Hamburg hem şehir hem eyalet
+        tutulan = pc.or_(tutulan, pc.and_(pc.equal(da["subtype"], "region"),
+                                          pc.is_in(pc.struct_field(da["names"], "primary"), pa.array(["Berlin", "Hamburg"]))))
+    da = da.filter(pc.and_(tutulan, pc.fill_null(da["is_land"], True)))
+    # Landkreis'e bağlı olmayan şehirler (München, Köln): ilçe düzeyinde görünür, asıl adres adı odur
+    buyuk_sehir = {"Berlin", "Hamburg"} | {(n or {}).get("primary") for n, c in zip(dv["names"].to_pylist(), dv["class"].to_pylist())
+                                           if c in ("city", "town")}
     poli = shapely.from_wkb(da["geometry"].to_numpy(zero_copy_only=False))
     p_ad = [(x or {}).get("primary") or "" for x in da["names"].to_pylist()]
     p_tur = da["subtype"].to_pylist()
@@ -520,8 +526,11 @@ def yerler_kur(kutu, alan, seg_bilgi, surum, turkiye, harita_dosyasi):
             if turkiye:
                 ana = (ilce or belde or [""])[0]
             else:  # Almanya: belediye; birlik ve Landkreis adı kimsenin adresinde yazmaz
-                ana = ([q for q in belde if not BIRLIK.search(q)] or [q for q in ilce if not BIRLIK.search(q)] or belde or ilce or [""])[0]
-            alt = next((q for _, q, t in l if t != "county" and q != ana and not BIRLIK.search(q)), "")
+                sehir = [q for _, q, t in l if t == "region"] + [q for q in ilce if q in buyuk_sehir and not BIRLIK.search(q)]
+                # Aynı noktada "Mitte" ve "Hannover" varsa büyüğü şehirdir
+                ana = (sehir or [q for q in belde if not BIRLIK.search(q)][::-1] or [q for q in ilce if not BIRLIK.search(q)]
+                       or belde or ilce or [""])[0]
+            alt = next((q for _, q, t in l if t not in ("county", "region") and q != ana and not BIRLIK.search(q)), "")
             sonuc.append((alt, ana))
         return sonuc
 
