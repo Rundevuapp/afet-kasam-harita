@@ -1,0 +1,7 @@
+mapbox-vector-tile==2.3.0
+numpy==2.5.5
+pmtiles==3.8.2
+protobuf==7.37.1
+pyarrow==27.0.0
+pyclipper==1.4.0
+shapely==2.2.0

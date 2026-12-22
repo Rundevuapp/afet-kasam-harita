@@ -12,7 +12,14 @@ Almanya (`v…-de` sürümleri):
 - `temel_almanya.pmtiles`: bütün Almanya, yakınlaştırma 4–10
 - `harita_katalog_de.json`: dosya bilgileri ve aramada kullanılan şehir adları
 
+Yol tarifi ve arama (`v…-yol` sürümleri):
+
+- `il_XX.yol.z`, `de_XX.yol.z`: yol ağı, dönüş yasakları, sokak, yerleşim ve yer adları (ham deflate ile sıkıştırılmış)
+- `yol_katalog.json`: sıkıştırılmış ve açık dosyaların boyutu ve SHA-256 özeti
+
 ## Kaynak ve lisans
+
+Yol tarifi ve arama dosyaları [Overture Maps](https://overturemaps.org) verisinden üretilir. Yol ağı, yerleşim, istasyon ve kurum adları: © OpenStreetMap katkıcıları, ODbL 1.0; bu dosyalar da ODbL 1.0 ile dağıtılır. İşletme kayıtları (Overture places): [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/). Bölge sınırları Overture divisions ve aşağıdaki kaynaklardandır.
 
 Harita verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Bu depodaki `.pmtiles` dosyaları OpenStreetMap'ten türetilmiş veritabanlarıdır ve aynı lisansla (ODbL 1.0) dağıtılır. Kullanırken "© OpenStreetMap katkıcıları" yazısını gösterin.
 
@@ -38,3 +45,12 @@ Almanya için `SURUM_DE` dosyası ve `.github/workflows/almanya.yml` kullanılı
 go-pmtiles extract <kaynak .pmtiles adresi> de14.pmtiles --bbox=5.7,47.1,15.2,55.2 --maxzoom=14
 go run . -ulke de -in de14.pmtiles -iller almanya.geojson -out cikti -surum 2026.03-de
 ```
+
+Yol tarifi verisi için `SURUM_YOL` (yayın) ve `SURUM_OVERTURE` (kaynak sürümü) dosyaları ile `.github/workflows/yol.yml` kullanılır. Python 3.13:
+
+```
+pip install -r gereksinimler.txt
+python rota.py -kod 35 -kod schwaben -out cikti
+```
+
+Dosya biçimi `rota.py` içindeki `uret` işlevinde yazılıdır.
