@@ -1,0 +1,1059 @@
+{
+ "iller": [
+  {
+   "kod": "01",
+   "ad": "Adana",
+   "dosya": "il_01.pmtiles",
+   "bayt": 14565791,
+   "sha256": "c4d2354be522fa475f407a4c6f2d98f135c64c5ed262f5448a69cd73fc605c73",
+   "kutu": [
+    34.7898,
+    36.5411,
+    36.5055,
+    38.4747
+   ]
+  },
+  {
+   "kod": "02",
+   "ad": "Adıyaman",
+   "dosya": "il_02.pmtiles",
+   "bayt": 7004343,
+   "sha256": "076bed2926ae4ca155999b3756a63ca1b7dfe2b63a8a08003292ffdffe52a506",
+   "kutu": [
+    37.4217,
+    37.4119,
+    39.2563,
+    38.2284
+   ]
+  },
+  {
+   "kod": "03",
+   "ad": "Afyonkarahisar",
+   "dosya": "il_03.pmtiles",
+   "bayt": 8735359,
+   "sha256": "0d875548995fb2cf519a66cc7fdc3e5f2a01b5b6eb810b4787d48f3418b81335",
+   "kutu": [
+    29.6641,
+    37.7593,
+    31.7236,
+    39.2819
+   ]
+  },
+  {
+   "kod": "04",
+   "ad": "Ağrı",
+   "dosya": "il_04.pmtiles",
+   "bayt": 3747175,
+   "sha256": "f3c9405cfd4e32e478637c914bd83650aa6ff6ba69091c9fc2deaa46ca690d22",
+   "kutu": [
+    42.2716,
+    39.0024,
+    44.4583,
+    39.9893
+   ]
+  },
+  {
+   "kod": "05",
+   "ad": "Amasya",
+   "dosya": "il_05.pmtiles",
+   "bayt": 7531342,
+   "sha256": "f5133ac3a8192ea3e4610e15faeddca81300bf9874605d712347ac4f2c1de858",
+   "kutu": [
+    35.0315,
+    40.1886,
+    36.4938,
+    41.0869
+   ]
+  },
+  {
+   "kod": "06",
+   "ad": "Ankara",
+   "dosya": "il_06.pmtiles",
+   "bayt": 21746638,
+   "sha256": "34e2d9a8d8b9a48a96e1bf427df3bf19c165dd308100514fe34517ad46ca30a7",
+   "kutu": [
+    30.8636,
+    38.6436,
+    33.9374,
+    40.7076
+   ]
+  },
+  {
+   "kod": "07",
+   "ad": "Antalya",
+   "dosya": "il_07.pmtiles",
+   "bayt": 19581773,
+   "sha256": "7a4f92b48dc245982769d9bf381a193e5c69906b9d370f2931180f01101f681b",
+   "kutu": [
+    29.2612,
+    36.094,
+    32.6517,
+    37.4278
+   ]
+  },
+  {
+   "kod": "08",
+   "ad": "Artvin",
+   "dosya": "il_08.pmtiles",
+   "bayt": 7437600,
+   "sha256": "61fd6506b3654487868c306f0730a14f6d8f4c3978ccc50515dc974465a2666a",
+   "kutu": [
+    41.1274,
+    40.5556,
+    42.5387,
+    41.5142
+   ]
+  },
+  {
+   "kod": "09",
+   "ad": "Aydın",
+   "dosya": "il_09.pmtiles",
+   "bayt": 7920809,
+   "sha256": "22a6f7e9db2e3744779472f341236ef1e52f2fc1b510765dd0bda061ea5a054d",
+   "kutu": [
+    27.0115,
+    37.3362,
+    28.9031,
+    38.1062
+   ]
+  },
+  {
+   "kod": "10",
+   "ad": "Balıkesir",
+   "dosya": "il_10.pmtiles",
+   "bayt": 20118584,
+   "sha256": "d2ca870d09db9f7a4b7c9984f7cd36093ac946c702a9beb0d6429bd8dd06d8f0",
+   "kutu": [
+    26.6092,
+    39.0502,
+    28.9672,
+    40.6635
+   ]
+  },
+  {
+   "kod": "11",
+   "ad": "Bilecik",
+   "dosya": "il_11.pmtiles",
+   "bayt": 6250646,
+   "sha256": "b80ff81e72078e845ff69c1b2a89242f5a8640c0db114e6470230c739dce208c",
+   "kutu": [
+    29.6617,
+    39.6076,
+    30.7386,
+    40.5335
+   ]
+  },
+  {
+   "kod": "12",
+   "ad": "Bingöl",
+   "dosya": "il_12.pmtiles",
+   "bayt": 3948501,
+   "sha256": "46a0a171f9a4f16ab517f5b4c40ca33ff9b08a998206c2dcbd7212eb2bbc558f",
+   "kutu": [
+    40.0151,
+    38.478,
+    41.2769,
+    39.581
+   ]
+  },
+  {
+   "kod": "13",
+   "ad": "Bitlis",
+   "dosya": "il_13.pmtiles",
+   "bayt": 3512499,
+   "sha256": "3e26a64747b4033d39d38a51eac9327e2114bfb2c6ae0512df964c8f85e75760",
+   "kutu": [
+    41.5312,
+    37.9442,
+    43.1612,
+    39.1041
+   ]
+  },
+  {
+   "kod": "14",
+   "ad": "Bolu",
+   "dosya": "il_14.pmtiles",
+   "bayt": 7293741,
+   "sha256": "ad1ae0bfa23e74329a5c3e3febc67421af39075fe11ff81571e6c815e9dcfebe",
+   "kutu": [
+    30.595,
+    40.1428,
+    32.5295,
+    41.0418
+   ]
+  },
+  {
+   "kod": "15",
+   "ad": "Burdur",
+   "dosya": "il_15.pmtiles",
+   "bayt": 4331668,
+   "sha256": "a1d21c61bee06e5572eb60e2324acd990f3b19807c6ea859454424137dbda5ac",
+   "kutu": [
+    29.3904,
+    36.9143,
+    30.935,
+    37.8461
+   ]
+  },
+  {
+   "kod": "16",
+   "ad": "Bursa",
+   "dosya": "il_16.pmtiles",
+   "bayt": 17071749,
+   "sha256": "bb909a2153bcab3073db9298423036598349348672ea73fae821b074713dfea8",
+   "kutu": [
+    28.0989,
+    39.5516,
+    29.9408,
+    40.6147
+   ]
+  },
+  {
+   "kod": "17",
+   "ad": "Çanakkale",
+   "dosya": "il_17.pmtiles",
+   "bayt": 10496543,
+   "sha256": "8de00806792fda25e1a642c29497b165316748e99111e568af1710e08f3ec4fe",
+   "kutu": [
+    25.6633,
+    39.4592,
+    27.5766,
+    40.7258
+   ]
+  },
+  {
+   "kod": "18",
+   "ad": "Çankırı",
+   "dosya": "il_18.pmtiles",
+   "bayt": 5374041,
+   "sha256": "66357d4f16a7a4a3e165e03e8c30b1607bda06bef3e580be6e0a1f2951ab85ae",
+   "kutu": [
+    32.5071,
+    40.2655,
+    34.1502,
+    41.1037
+   ]
+  },
+  {
+   "kod": "19",
+   "ad": "Çorum",
+   "dosya": "il_19.pmtiles",
+   "bayt": 8424851,
+   "sha256": "4f8de05b9e6afbe330fe6dfc9aa42bd36cbc51b6b13c9d085974853ffaf07a55",
+   "kutu": [
+    33.9642,
+    39.9076,
+    35.4579,
+    41.3108
+   ]
+  },
+  {
+   "kod": "20",
+   "ad": "Denizli",
+   "dosya": "il_20.pmtiles",
+   "bayt": 9598449,
+   "sha256": "621e25d738d981dcfbf020d99658cd0f8803c7ab523a45a22553644c8a6d6ef1",
+   "kutu": [
+    28.5628,
+    36.9116,
+    30.0409,
+    38.4502
+   ]
+  },
+  {
+   "kod": "21",
+   "ad": "Diyarbakır",
+   "dosya": "il_21.pmtiles",
+   "bayt": 16408416,
+   "sha256": "c2c52f96989c75b4a953ec933a48cfca6f0a4690cdee1f0e41178c9f0a1aa237",
+   "kutu": [
+    39.1149,
+    37.3757,
+    41.4263,
+    38.7392
+   ]
+  },
+  {
+   "kod": "22",
+   "ad": "Edirne",
+   "dosya": "il_22.pmtiles",
+   "bayt": 10562124,
+   "sha256": "2774dc47c2ce264f4ffdb6b6a734316655088a5b32c13b12f64c881afe79fc2c",
+   "kutu": [
+    26.0332,
+    40.5986,
+    26.9062,
+    41.9834
+   ]
+  },
+  {
+   "kod": "23",
+   "ad": "Elazığ",
+   "dosya": "il_23.pmtiles",
+   "bayt": 6548489,
+   "sha256": "a2790f097d6b7bc118bce6887af72ca04a20427182643284c2a07daee996b9f2",
+   "kutu": [
+    38.3489,
+    38.326,
+    40.3916,
+    39.2294
+   ]
+  },
+  {
+   "kod": "24",
+   "ad": "Erzincan",
+   "dosya": "il_24.pmtiles",
+   "bayt": 4731596,
+   "sha256": "e9b2b860850fce9a9d8a80e0f2c2c1addcf487049f1070e30b627abcf1c26821",
+   "kutu": [
+    38.3442,
+    39.023,
+    40.68,
+    40.0727
+   ]
+  },
+  {
+   "kod": "25",
+   "ad": "Erzurum",
+   "dosya": "il_25.pmtiles",
+   "bayt": 8987936,
+   "sha256": "b6ce72d950439df39bbf7f5b7e1ae3976d04a0efc6d43747686377819480b6c1",
+   "kutu": [
+    40.2422,
+    39.1688,
+    42.5637,
+    40.9249
+   ]
+  },
+  {
+   "kod": "26",
+   "ad": "Eskişehir",
+   "dosya": "il_26.pmtiles",
+   "bayt": 7603549,
+   "sha256": "56f5f7ec1743f8fa1cd800dba7b2b9c5c4298248ac4beac3b31ef022fa5c8931",
+   "kutu": [
+    30.1361,
+    39.0863,
+    32.0427,
+    40.1678
+   ]
+  },
+  {
+   "kod": "27",
+   "ad": "Gaziantep",
+   "dosya": "il_27.pmtiles",
+   "bayt": 11199046,
+   "sha256": "8daf341ac60a9456d723303692214a01e016603cdbc0aeecd26578229d899656",
+   "kutu": [
+    36.4519,
+    36.6736,
+    38.0406,
+    37.5367
+   ]
+  },
+  {
+   "kod": "28",
+   "ad": "Giresun",
+   "dosya": "il_28.pmtiles",
+   "bayt": 6999886,
+   "sha256": "6568b077bc4f727073e35935b075e50006e4adbe81c03717457f8fdbd4f91d5b",
+   "kutu": [
+    38.0627,
+    40.0525,
+    39.1483,
+    41.0725
+   ]
+  },
+  {
+   "kod": "29",
+   "ad": "Gümüşhane",
+   "dosya": "il_29.pmtiles",
+   "bayt": 5164065,
+   "sha256": "8e75e9f9eb171a19ac90a2308bbdc9c0e413f830eef3b1ccd26df064080a9654",
+   "kutu": [
+    38.8397,
+    39.888,
+    39.8691,
+    40.7898
+   ]
+  },
+  {
+   "kod": "30",
+   "ad": "Hakkari",
+   "dosya": "il_30.pmtiles",
+   "bayt": 3675325,
+   "sha256": "3f61411aa8fdfef567a247c4eece70354977711bfba984de2378ac6ccd5bc7ad",
+   "kutu": [
+    43.3597,
+    36.9692,
+    44.8016,
+    37.913
+   ]
+  },
+  {
+   "kod": "31",
+   "ad": "Hatay",
+   "dosya": "il_31.pmtiles",
+   "bayt": 10873394,
+   "sha256": "c498b75c9e77b0450600de13b741ffe9db6e631e9296e63c41f78018b46bea44",
+   "kutu": [
+    35.7874,
+    35.8198,
+    36.67,
+    37.02
+   ]
+  },
+  {
+   "kod": "32",
+   "ad": "Isparta",
+   "dosya": "il_32.pmtiles",
+   "bayt": 6101645,
+   "sha256": "8c2674627ed2afe1bfdff10e535fb7375adc83035551477d3af1921366ee391f",
+   "kutu": [
+    30.0153,
+    37.3514,
+    31.6207,
+    38.5152
+   ]
+  },
+  {
+   "kod": "33",
+   "ad": "Mersin",
+   "dosya": "il_33.pmtiles",
+   "bayt": 12218215,
+   "sha256": "857d39ec517e6a153a07bd6b40e195d44837c5dd42f818d8eb929e1ec1b691d5",
+   "kutu": [
+    32.5718,
+    36.0272,
+    35.0817,
+    37.4014
+   ]
+  },
+  {
+   "kod": "34",
+   "ad": "İstanbul",
+   "dosya": "il_34.pmtiles",
+   "bayt": 23622237,
+   "sha256": "b27d2f8ece32437252552f16cd4de506af89b3180b81a7139be0072328f78a45",
+   "kutu": [
+    28.1493,
+    40.8755,
+    29.8846,
+    41.5402
+   ]
+  },
+  {
+   "kod": "35",
+   "ad": "İzmir",
+   "dosya": "il_35.pmtiles",
+   "bayt": 19257430,
+   "sha256": "d6c7306330733d6f0e4be304b328494353bb0cde59c23e93876fd294a3cd32c0",
+   "kutu": [
+    26.2331,
+    37.8881,
+    28.5623,
+    39.4645
+   ]
+  },
+  {
+   "kod": "36",
+   "ad": "Kars",
+   "dosya": "il_36.pmtiles",
+   "bayt": 4133422,
+   "sha256": "c3f875976a4ba993d3a911cc878afbb8b6280490230391611250a1e67d192407",
+   "kutu": [
+    42.1504,
+    39.9221,
+    43.7294,
+    41.1066
+   ]
+  },
+  {
+   "kod": "37",
+   "ad": "Kastamonu",
+   "dosya": "il_37.pmtiles",
+   "bayt": 12471251,
+   "sha256": "9612869e2e1678372983b258c7be53a70043cf73fe6da0e306c220d9fb7f3f5e",
+   "kutu": [
+    32.7985,
+    40.8608,
+    34.5879,
+    42.0207
+   ]
+  },
+  {
+   "kod": "38",
+   "ad": "Kayseri",
+   "dosya": "il_38.pmtiles",
+   "bayt": 29226714,
+   "sha256": "d89077e587d94527f270e162c3b615f40a187fc99d1838bde7ec25c06c8671e4",
+   "kutu": [
+    34.915,
+    37.7505,
+    36.9363,
+    39.3344
+   ]
+  },
+  {
+   "kod": "39",
+   "ad": "Kırklareli",
+   "dosya": "il_39.pmtiles",
+   "bayt": 9958771,
+   "sha256": "49c4d951b527245c5f6ee9b9f0108317d0a58a7ccf665f5bbd81860b1c09f444",
+   "kutu": [
+    26.7802,
+    41.2646,
+    28.203,
+    42.0979
+   ]
+  },
+  {
+   "kod": "40",
+   "ad": "Kırşehir",
+   "dosya": "il_40.pmtiles",
+   "bayt": 2709508,
+   "sha256": "68d6997acb6fd8429c0c413abe90bc7306c43b5551978b3e5c770f83157dbea8",
+   "kutu": [
+    33.5245,
+    38.8531,
+    34.7371,
+    39.8257
+   ]
+  },
+  {
+   "kod": "41",
+   "ad": "Kocaeli",
+   "dosya": "il_41.pmtiles",
+   "bayt": 12948834,
+   "sha256": "8f5bf3ce7384d588112203414c0f11bfa9ceebeecc4e264d0a9acbf9c23371fd",
+   "kutu": [
+    29.2537,
+    40.5498,
+    30.488,
+    41.2155
+   ]
+  },
+  {
+   "kod": "42",
+   "ad": "Konya",
+   "dosya": "il_42.pmtiles",
+   "bayt": 15816092,
+   "sha256": "cc8a0371110bf75054ac11700598592ec729d8dd8913dd968e41f705efad8cf8",
+   "kutu": [
+    31.2544,
+    36.6734,
+    34.5122,
+    39.2221
+   ]
+  },
+  {
+   "kod": "43",
+   "ad": "Kütahya",
+   "dosya": "il_43.pmtiles",
+   "bayt": 9545746,
+   "sha256": "5c49d9a168602b0734e23eb9498c87bdf4386189094f0a70f34414023800696c",
+   "kutu": [
+    28.6578,
+    38.7069,
+    30.4418,
+    39.9235
+   ]
+  },
+  {
+   "kod": "44",
+   "ad": "Malatya",
+   "dosya": "il_44.pmtiles",
+   "bayt": 8599752,
+   "sha256": "0c45980df6151973c2b245c4ba2e28c2a4aae32fa7e7bfb319f2b2cc7bddbc68",
+   "kutu": [
+    37.2259,
+    37.8205,
+    39.1485,
+    39.1503
+   ]
+  },
+  {
+   "kod": "45",
+   "ad": "Manisa",
+   "dosya": "il_45.pmtiles",
+   "bayt": 12498417,
+   "sha256": "7a5cc74acb1c0cb9cac10bc12a611689bfcf1872fdb9b812d16e764ee2c0f22d",
+   "kutu": [
+    27.2284,
+    38.1038,
+    29.0363,
+    39.4113
+   ]
+  },
+  {
+   "kod": "46",
+   "ad": "Kahramanmaraş",
+   "dosya": "il_46.pmtiles",
+   "bayt": 11870383,
+   "sha256": "59a3ca1e6b6a600924511227b5575e4f93a6553dab3b91a860f30e407ae0244d",
+   "kutu": [
+    36.2202,
+    37.2333,
+    37.7823,
+    38.625
+   ]
+  },
+  {
+   "kod": "47",
+   "ad": "Mardin",
+   "dosya": "il_47.pmtiles",
+   "bayt": 9234172,
+   "sha256": "04a764492ebd9c5fe588fc922f4e69f574db4ccd828afdb9f836f91ff611b37c",
+   "kutu": [
+    40,
+    36.9228,
+    41.905,
+    37.7657
+   ]
+  },
+  {
+   "kod": "48",
+   "ad": "Muğla",
+   "dosya": "il_48.pmtiles",
+   "bayt": 11647182,
+   "sha256": "e2f53948bfd19faedf04c2a7027156c3e6fb7c60368cfb95f306d05e043d0286",
+   "kutu": [
+    27.2288,
+    36.2936,
+    29.6889,
+    37.5774
+   ]
+  },
+  {
+   "kod": "49",
+   "ad": "Muş",
+   "dosya": "il_49.pmtiles",
+   "bayt": 2867360,
+   "sha256": "8a47db960fd9699d3726ab0c40057295fb4e2ac797fccde735d6c8c76b9be3c7",
+   "kutu": [
+    41.1643,
+    38.5346,
+    42.6425,
+    39.4914
+   ]
+  },
+  {
+   "kod": "50",
+   "ad": "Nevşehir",
+   "dosya": "il_50.pmtiles",
+   "bayt": 4502712,
+   "sha256": "da3e75487d5f2a680abccb8b97f70e6c7cee5d7424996299c2636ae139b33068",
+   "kutu": [
+    34.2062,
+    38.3484,
+    35.0754,
+    39.4044
+   ]
+  },
+  {
+   "kod": "51",
+   "ad": "Niğde",
+   "dosya": "il_51.pmtiles",
+   "bayt": 4053282,
+   "sha256": "80ab343efee908d09517ef0843625208a9649a1430968bd5cd2b2c9839f1b2d6",
+   "kutu": [
+    34.1598,
+    37.352,
+    35.2589,
+    38.4042
+   ]
+  },
+  {
+   "kod": "52",
+   "ad": "Ordu",
+   "dosya": "il_52.pmtiles",
+   "bayt": 9530113,
+   "sha256": "d9cc91d0468716fe58adf8600e9433ce66a92e74afb111f7f5d83c4209b58d5c",
+   "kutu": [
+    36.6875,
+    40.3319,
+    38.1583,
+    41.1479
+   ]
+  },
+  {
+   "kod": "53",
+   "ad": "Rize",
+   "dosya": "il_53.pmtiles",
+   "bayt": 6385357,
+   "sha256": "88ebd89f0c4ee85656ec367b900709633f2ba6f58db0968f0a1ffe0feef2d6c7",
+   "kutu": [
+    40.3523,
+    40.5421,
+    41.3858,
+    41.3013
+   ]
+  },
+  {
+   "kod": "54",
+   "ad": "Sakarya",
+   "dosya": "il_54.pmtiles",
+   "bayt": 7258934,
+   "sha256": "0fa37ad955000b010151f965b0d4a4f155b7b4e25b819cda34699d875245bdcf",
+   "kutu": [
+    29.9262,
+    40.3315,
+    30.9617,
+    41.1706
+   ]
+  },
+  {
+   "kod": "55",
+   "ad": "Samsun",
+   "dosya": "il_55.pmtiles",
+   "bayt": 14838826,
+   "sha256": "4f19f3bb0858187eb371855a0fe7f38d8de6256be9e718ec3b21317355d28164",
+   "kutu": [
+    34.888,
+    40.8474,
+    37.1517,
+    41.7363
+   ]
+  },
+  {
+   "kod": "56",
+   "ad": "Siirt",
+   "dosya": "il_56.pmtiles",
+   "bayt": 3558117,
+   "sha256": "a6682d972a30a511b905c7cbbf736f5780c5fc8f34b9905ebb552481b459c7bd",
+   "kutu": [
+    41.4131,
+    37.626,
+    43.0293,
+    38.2272
+   ]
+  },
+  {
+   "kod": "57",
+   "ad": "Sinop",
+   "dosya": "il_57.pmtiles",
+   "bayt": 7558089,
+   "sha256": "dd3ab16dbfd519db30154a808a6bc2f94bb53efaed73210fe8e3de8a136d5bf3",
+   "kutu": [
+    34.1404,
+    41.2016,
+    35.5048,
+    42.0988
+   ]
+  },
+  {
+   "kod": "58",
+   "ad": "Sivas",
+   "dosya": "il_58.pmtiles",
+   "bayt": 13368274,
+   "sha256": "c4d40878ab0db8500923b76028a22906742ccb26726a9dc86b8436947c0a1bc7",
+   "kutu": [
+    35.8199,
+    38.5881,
+    38.7616,
+    40.5235
+   ]
+  },
+  {
+   "kod": "59",
+   "ad": "Tekirdağ",
+   "dosya": "il_59.pmtiles",
+   "bayt": 13059464,
+   "sha256": "ffe0024839c40acffab67c05c64f29962e90e63c5cf67bb8b1afaf4cdd81d483",
+   "kutu": [
+    26.7163,
+    40.561,
+    28.193,
+    41.4922
+   ]
+  },
+  {
+   "kod": "60",
+   "ad": "Tokat",
+   "dosya": "il_60.pmtiles",
+   "bayt": 12839034,
+   "sha256": "56ad868de4abf168c09218238886d57aee4d7cadb7cc8b5e7fda12917f083cf1",
+   "kutu": [
+    35.5098,
+    39.9237,
+    37.6349,
+    40.9101
+   ]
+  },
+  {
+   "kod": "61",
+   "ad": "Trabzon",
+   "dosya": "il_61.pmtiles",
+   "bayt": 13277940,
+   "sha256": "641dbdcd7caefeccbb283f60aa9ab136dee4d9e2231d0b261cedfd22d4adcc67",
+   "kutu": [
+    39.1174,
+    40.5104,
+    40.4894,
+    41.1125
+   ]
+  },
+  {
+   "kod": "62",
+   "ad": "Tunceli",
+   "dosya": "il_62.pmtiles",
+   "bayt": 5887156,
+   "sha256": "18f30b6b2ae3fe78cf7a29de3cf8931256d538b63669a3410450bcc0e36c1705",
+   "kutu": [
+    38.7167,
+    38.7633,
+    40.5548,
+    39.5844
+   ]
+  },
+  {
+   "kod": "63",
+   "ad": "Şanlıurfa",
+   "dosya": "il_63.pmtiles",
+   "bayt": 12010025,
+   "sha256": "9bc052d2e0934aa33d3742ce5d797f41b33d814fddd0e27a3cc9fba36efb2d85",
+   "kutu": [
+    37.8406,
+    36.6595,
+    40.2614,
+    38.0431
+   ]
+  },
+  {
+   "kod": "64",
+   "ad": "Uşak",
+   "dosya": "il_64.pmtiles",
+   "bayt": 4198494,
+   "sha256": "f204e9ce06311a4abe99079738115f48225da49d247b1f17f73ee1d1736a28a7",
+   "kutu": [
+    28.8385,
+    38.2122,
+    29.8888,
+    38.8851
+   ]
+  },
+  {
+   "kod": "65",
+   "ad": "Van",
+   "dosya": "il_65.pmtiles",
+   "bayt": 5951929,
+   "sha256": "f8ac9c1dabd654eb524ebfb045815eee8e1649d4ee6f8904666f47258e99efe1",
+   "kutu": [
+    42.678,
+    37.7273,
+    44.4592,
+    39.4099
+   ]
+  },
+  {
+   "kod": "66",
+   "ad": "Yozgat",
+   "dosya": "il_66.pmtiles",
+   "bayt": 7677495,
+   "sha256": "248cef58ac2d165a0442230279dd8152ac13a1f6c1eae765a31f33e9ffb2e276",
+   "kutu": [
+    34.0525,
+    39.0133,
+    36.213,
+    40.234
+   ]
+  },
+  {
+   "kod": "67",
+   "ad": "Zonguldak",
+   "dosya": "il_67.pmtiles",
+   "bayt": 4346020,
+   "sha256": "75dfd0fa20614ebbeff5556452916d87cf709b52a8bda6446406648777f1f236",
+   "kutu": [
+    31.3464,
+    41.0192,
+    32.3072,
+    41.5994
+   ]
+  },
+  {
+   "kod": "68",
+   "ad": "Aksaray",
+   "dosya": "il_68.pmtiles",
+   "bayt": 3172241,
+   "sha256": "a2054b230f940ed254b9d6fd27ae70ffd99b0b87bbfe7dec26e2565e81bb3d6d",
+   "kutu": [
+    33.2647,
+    37.9318,
+    34.4898,
+    39.0011
+   ]
+  },
+  {
+   "kod": "69",
+   "ad": "Bayburt",
+   "dosya": "il_69.pmtiles",
+   "bayt": 2719565,
+   "sha256": "8ba6f05dc2202929dab09a14c4993f8e26261e754d1fc41d647a144cb4349e28",
+   "kutu": [
+    39.8115,
+    40.0148,
+    40.7998,
+    40.6118
+   ]
+  },
+  {
+   "kod": "70",
+   "ad": "Karaman",
+   "dosya": "il_70.pmtiles",
+   "bayt": 4021616,
+   "sha256": "93032832fe4ce08eec74ffe68897a0d1abb67e0d8e8eb2861bda8e0d44998f31",
+   "kutu": [
+    32.4562,
+    36.4316,
+    34.149,
+    37.647
+   ]
+  },
+  {
+   "kod": "71",
+   "ad": "Kırıkkale",
+   "dosya": "il_71.pmtiles",
+   "bayt": 2210977,
+   "sha256": "3b75bc9f61caf6d36e79d01f633ce0e0c4cb2c5cbfa2c498e3802d5b59c1023e",
+   "kutu": [
+    33.2731,
+    39.2668,
+    34.1013,
+    40.3396
+   ]
+  },
+  {
+   "kod": "72",
+   "ad": "Batman",
+   "dosya": "il_72.pmtiles",
+   "bayt": 5257798,
+   "sha256": "10f05094dc73f09c8129b016979b0a0df7f252f3a4e7cc27a603c81b6c5df3fa",
+   "kutu": [
+    41.0355,
+    37.5185,
+    41.8169,
+    38.5544
+   ]
+  },
+  {
+   "kod": "73",
+   "ad": "Şırnak",
+   "dosya": "il_73.pmtiles",
+   "bayt": 5327801,
+   "sha256": "11e56938278087f8ed06ba336dc79efff6472d81a88e6976d753e3195e159adb",
+   "kutu": [
+    41.6818,
+    37.11,
+    43.4093,
+    37.7661
+   ]
+  },
+  {
+   "kod": "74",
+   "ad": "Bartın",
+   "dosya": "il_74.pmtiles",
+   "bayt": 2794124,
+   "sha256": "8ed9b11bfb158deb1f6b7846b4564e6ce957411fc3c013df7c3599582268ac4b",
+   "kutu": [
+    32.1341,
+    41.3267,
+    32.873,
+    41.8597
+   ]
+  },
+  {
+   "kod": "75",
+   "ad": "Ardahan",
+   "dosya": "il_75.pmtiles",
+   "bayt": 3299319,
+   "sha256": "7f77e7fa0b235d7eba86a56d6c8d2d407c07d34e6c883539b3963e3bf9d0f8a7",
+   "kutu": [
+    42.2792,
+    40.5992,
+    43.4518,
+    41.5883
+   ]
+  },
+  {
+   "kod": "76",
+   "ad": "Iğdır",
+   "dosya": "il_76.pmtiles",
+   "bayt": 2910398,
+   "sha256": "5ab92cc7cd484ddfc7f069fbfc2435f141e196e3d46887b6bb4e3d3288a0e575",
+   "kutu": [
+    43.3184,
+    39.628,
+    44.807,
+    40.1102
+   ]
+  },
+  {
+   "kod": "77",
+   "ad": "Yalova",
+   "dosya": "il_77.pmtiles",
+   "bayt": 1662573,
+   "sha256": "59e29427d62543f3bf5fb6ea2dc82c6f946f7e38dd5b44817b8fb8e4bc420860",
+   "kutu": [
+    28.7742,
+    40.4614,
+    29.4293,
+    40.7078
+   ]
+  },
+  {
+   "kod": "78",
+   "ad": "Karabük",
+   "dosya": "il_78.pmtiles",
+   "bayt": 4337699,
+   "sha256": "e2d53f79775dd6afd6193f2cd76530b4052212f37e46bc04f5b11dc8e12c253d",
+   "kutu": [
+    32.1494,
+    40.7887,
+    33.1154,
+    41.5764
+   ]
+  },
+  {
+   "kod": "79",
+   "ad": "Kilis",
+   "dosya": "il_79.pmtiles",
+   "bayt": 2629422,
+   "sha256": "69f0b97c61db791dc21282eb657a8049cc34badf05d8694b1e733befa5a45086",
+   "kutu": [
+    36.6596,
+    36.6199,
+    37.5221,
+    37.024
+   ]
+  },
+  {
+   "kod": "80",
+   "ad": "Osmaniye",
+   "dosya": "il_80.pmtiles",
+   "bayt": 5545088,
+   "sha256": "00ddbf42703f2ed13ddb01d1a7ea92a5bbd332696a051e6a1d04ce204c68ed62",
+   "kutu": [
+    35.9396,
+    36.9556,
+    36.7212,
+    37.6695
+   ]
+  },
+  {
+   "kod": "81",
+   "ad": "Düzce",
+   "dosya": "il_81.pmtiles",
+   "bayt": 3404441,
+   "sha256": "c733e0cb15d21cc092f575e265675780c950c75e03891f8a094331dd648424ba",
+   "kutu": [
+    30.8694,
+    40.6721,
+    31.7991,
+    41.1507
+   ]
+  }
+ ],
+ "surum": "2026.03",
+ "veriTarihi": "2026-03-31"
+}

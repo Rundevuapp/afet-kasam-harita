@@ -1,0 +1,47 @@
+name: Haritaları üret ve yayımla
+
+on:
+  push:
+    branches: [main]
+    paths: [SURUM]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: uret
+
+env:
+  KAYNAK: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          # Sıkıştırma çıktısı Go sürümüne bağlıdır; özetler değişmesin diye sabit.
+          go-version: "1.27.5"
+      - name: Türkiye verisini indir
+        run: |
+          go install github.com/protomaps/go-pmtiles@v1.31.2
+          "$(go env GOPATH)/bin/go-pmtiles" extract "$KAYNAK" tr14.pmtiles --bbox=25.5,35.7,44.95,42.25 --maxzoom=14 --download-threads=8
+      - name: İllere böl
+        run: |
+          go vet ./...
+          go run . -in tr14.pmtiles -iller iller.geojson -out cikti -surum "$(cat SURUM)"
+          test "$(ls cikti/il_*.pmtiles | wc -l)" = 81
+          "$(go env GOPATH)/bin/go-pmtiles" verify cikti/il_34.pmtiles
+          "$(go env GOPATH)/bin/go-pmtiles" verify cikti/temel_turkiye.pmtiles
+      - name: Katalog depodakiyle aynı mı
+        run: |
+          # Uygulama dosyaları bu özetlerle doğrular. Fark varsa yayımlamadan dur.
+          diff harita_katalog.json cikti/harita_katalog.json
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s="v$(cat SURUM)"
+          gh release create "$s" --title "Türkiye il haritaları $(cat SURUM)" --notes "Harita verisi © OpenStreetMap katkıcıları, ODbL 1.0." cikti/*.pmtiles cikti/harita_katalog.json
