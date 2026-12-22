@@ -1,8 +1,9 @@
-"""mevzuat.gov.tr'den inen kanun metinlerini (.doc) kütüphane biçimine çevirir.
+"""mevzuat.gov.tr'den inen kanun metinlerini (.doc ya da düz .txt) kütüphane biçimine çevirir.
 
 python mevzuat.py <doc klasörü> <cikti klasörü>     -> metinler.json (kutuphane.py metin ile .kut olur)
 
 Belgeler https://www.mevzuat.gov.tr/MevzuatMetin/<tür>.<tertip>.<no>.doc adresinden iner; dosya adı aynı kalır.
+Site yanıt vermezse aynı metin düz yazı (.txt) olarak da konabilir; YARIM metin konmaz.
 Resmen yayımlanan kanunların çoğaltılması ve yayılması serbesttir (FSEK m. 31). LibreOffice gerekir.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -24,6 +25,7 @@ KANUNLAR = [
     ("1.5.6284", "Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesi Kanunu"),
     ("1.5.2709", "Türkiye Cumhuriyeti Anayasası"),
     ("1.5.2941", "Seferberlik ve Savaş Hali Kanunu"),
+    ("1.5.2935", "Olağanüstü Hal Kanunu"),
 ]
 MADDE = re.compile(r"^((?:(?:Ek|Geçici|Mükerrer)\s+)*Madde\s+\d+(?:\s*/\s*[A-ZÇĞİÖŞÜ])?)\s*[-–—]+\s*(.*)$", re.I)
 SON = re.compile(r"SAYILI (KANUN|YASA).*(EK VE DEĞİŞİKLİK|YÜRÜRLÜĞE GİRİŞ)|EK VE DEĞİŞİKLİK GETİREN|İŞLENEMEYEN HÜKÜMLER|YÜRÜRLÜKTEN KALDIR.*LİSTE|^\W*\d*\W*KANUNUN YÜRÜRLÜĞE", re.I)
@@ -31,6 +33,8 @@ UST = re.compile(r"^[A-ZÇĞİÖŞÜ0-9 ,.()/–-]{6,}$")
 
 
 def duzmetin(doc, gecici):
+    if doc.endswith(".txt"):
+        return open(doc, encoding="utf-8-sig").read()
     subprocess.run(["soffice", "--headless", "--convert-to", "txt:Text (encoded):UTF8", "--outdir", gecici, doc], check=True, capture_output=True, timeout=180)
     return open(os.path.join(gecici, os.path.basename(doc)[:-4] + ".txt"), encoding="utf-8-sig").read()
 
@@ -49,8 +53,9 @@ def ayir(metin):
             ad = " ".join(k[:1].upper() + k[1:].lower() for k in m[1].replace("İ", "i").replace("I", "ı").split())
             # Maddeden hemen önceki kısa satır onun kenar başlığıdır
             konu = ""
-            if bekleyen and not UST.match(bekleyen[-1]) and len(bekleyen[-1]) < 110:
-                konu = bekleyen.pop().rstrip(":0123456789 ").strip()
+            if bekleyen and not UST.match(bekleyen[-1]) and len(bekleyen[-1]) < 110 and not re.search(r"[.;,]$", bekleyen[-1]):
+                konu = bekleyen.pop().strip()
+                konu = re.sub(r"(\s*\[\d+\])+$", "", konu).rstrip(":0123456789 ").strip()
             for b in bekleyen:
                 (maddeler[-1][1] if maddeler else kunye).append(b)
             maddeler.append((ad + (": " + konu if konu else ""), []))
@@ -93,5 +98,6 @@ if __name__ == "__main__":
     kaynak, cikti = sys.argv[1:]
     os.makedirs(cikti, exist_ok=True)
     with tempfile.TemporaryDirectory() as g:
-        k = [kanun(os.path.join(kaynak, d + ".doc"), ad, g) for d, ad in KANUNLAR if os.path.exists(os.path.join(kaynak, d + ".doc"))]
+        k = [kanun(y, ad, g) for d, ad in KANUNLAR
+             for y in [os.path.join(kaynak, d + u) for u in (".doc", ".txt")] if os.path.exists(y)]
     json.dump(k, open(os.path.join(cikti, "metinler.json"), "w"), ensure_ascii=False, indent=0)
