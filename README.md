@@ -1,4 +1,4 @@
-# Türkiye ve Almanya haritaları (PMTiles)
+# Türkiye ve Almanya haritaları, çevrimdışı kütüphane
 
 81 ilin internetsiz kullanılabilen vektör haritaları. Hazır dosyalar [Releases](../../releases) bölümündedir.
 
@@ -17,7 +17,16 @@ Yol tarifi ve arama (`v…-yol` sürümleri):
 - `il_XX.yol.z`, `de_XX.yol.z`: yol ağı, dönüş yasakları, sokak, yerleşim ve yer adları (ham deflate ile sıkıştırılmış)
 - `yol_katalog.json`: sıkıştırılmış ve açık dosyaların boyutu ve SHA-256 özeti
 
+Kütüphane (`v…-kutuphane` sürümleri):
+
+- `vikipedi.kut`: Türkçe Vikipedi'nin bütün maddeleri, resimsiz
+- `vikipedi-secme.kut`: en çok okunan maddeler
+- `kutuphane_katalog.json`: dosyaların boyutu ve SHA-256 özeti
+
 ## Kaynak ve lisans
+
+`vikipedi*.kut` dosyaları Türkçe [Vikipedi](https://tr.wikipedia.org) metinlerinden üretilir: © Vikipedi katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.tr); bu dosyalar da aynı lisansla dağıtılır. Değişiklikler: biçim değiştirildi, resimler, kaynakça ve gezinti kutuları çıkarıldı. Bir maddenin yazarları, Vikipedi'deki "Geçmişi gör" sayfasındadır. Ham metin Kiwix projesinin yayımladığı arşivlerden okunur. Vikipedi, Wikimedia Vakfı'nın tescilli markasıdır; bu depo Vakıf'la bağlantılı değildir.
+
 
 Yol tarifi ve arama dosyaları [Overture Maps](https://overturemaps.org) verisinden üretilir. Yol ağı, yerleşim, istasyon ve kurum adları: © OpenStreetMap katkıcıları, ODbL 1.0; bu dosyalar da ODbL 1.0 ile dağıtılır. İşletme kayıtları (Overture places): [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/). Bölge sınırları Overture divisions ve aşağıdaki kaynaklardandır.
 
@@ -54,3 +63,5 @@ python rota.py -kod 35 -kod schwaben -out cikti
 ```
 
 Dosya biçimi `rota.py` içindeki `uret` işlevinde yazılıdır.
+
+Kütüphane için `SURUM_KUTUPHANE` ve `.github/workflows/kutuphane.yml` kullanılır. Kaynak arşivler ve kısayol başlıkları `kutuphaneler.json` içindedir; dosya biçimi `kutuphane.py` başında yazılıdır. `klasikler.py` telifi bitmiş eserleri Vikikaynak'tan, `mevzuat.py` kanunları mevzuat.gov.tr belgelerinden derler; bunlar küçük olduğu için sürüme konmaz.

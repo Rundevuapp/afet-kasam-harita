@@ -1,0 +1,119 @@
+{
+ "kitaplar": [
+  {
+   "kod": "vikipedi",
+   "ad": "Vikipedi (tamamı)",
+   "tanim": "Türkçe Vikipedi'nin bütün maddeleri, resimsiz.",
+   "ikon": "globe.europe.africa.fill",
+   "zim": "wikipedia/wikipedia_tr_all_nopic_2026-09.zim",
+   "kapsadigi": "vikipedi-secme",
+   "bilgi": {
+    "ad": "Vikipedi",
+    "kaynak": "Vikipedi",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "tarih": "2026-09-01",
+    "adres": "https://tr.wikipedia.org/wiki/"
+   }
+  },
+  {
+   "kod": "vikipedi-secme",
+   "ad": "Vikipedi Seçme",
+   "tanim": "En çok okunan 50 bin madde, resimsiz. Yeri az olan telefonlar için.",
+   "ikon": "globe",
+   "zim": "wikipedia/wikipedia_tr_top_nopic_2026-10.zim",
+   "bilgi": {
+    "ad": "Vikipedi Seçme",
+    "kaynak": "Vikipedi",
+    "lisans": "CC BY-SA 4.0",
+    "lisansAdresi": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "tarih": "2026-10-01",
+    "adres": "https://tr.wikipedia.org/wiki/"
+   }
+  },
+  {
+   "kod": "mevzuat",
+   "ad": "Kanunlar",
+   "tanim": "Afet, sigorta, bina ve tüketici kanunlarının tam metni.",
+   "ikon": "building.columns.fill",
+   "gomulu": true
+  },
+  {
+   "kod": "klasikler",
+   "ad": "Türk Klasikleri",
+   "tanim": "Nutuk, Ömer Seyfettin, Mehmet Âkif, Yunus Emre ve ötekiler.",
+   "ikon": "book.closed.fill",
+   "gomulu": true
+  }
+ ],
+ "konular": [
+  {
+   "baslik": "Afet ve doğa",
+   "maddeler": [
+    "Deprem",
+    "Sel",
+    "Tsunami",
+    "Heyelan",
+    "Çığ",
+    "Orman yangını",
+    "Volkan",
+    "Kuzey Anadolu Fay Hattı",
+    "1999 Gölcük depremi"
+   ]
+  },
+  {
+   "baslik": "Sağlık ve vücut",
+   "maddeler": [
+    "İlk yardım",
+    "Kalp",
+    "Antibiyotik",
+    "Hipotermi",
+    "Kolera",
+    "Kızamık"
+   ]
+  },
+  {
+   "baslik": "Yaşam ve üretim",
+   "maddeler": [
+    "Su arıtma",
+    "Artezyen",
+    "Sabun",
+    "Ekmek",
+    "Peynir",
+    "Turşu",
+    "Buğday",
+    "Patates",
+    "Arıcılık",
+    "Kompost",
+    "Gübre"
+   ]
+  },
+  {
+   "baslik": "Enerji ve teknik",
+   "maddeler": [
+    "Elektrik",
+    "Jeneratör",
+    "Güneş paneli",
+    "Pil",
+    "Radyo",
+    "Telsiz",
+    "Beton",
+    "Demir",
+    "Pusula"
+   ]
+  },
+  {
+   "baslik": "Dünya ve tarih",
+   "maddeler": [
+    "Türkiye",
+    "Almanya",
+    "Bavyera",
+    "İstanbul",
+    "Dünya",
+    "Mustafa Kemal Atatürk",
+    "Kurtuluş Savaşı",
+    "II. Dünya Savaşı"
+   ]
+  }
+ ]
+}
